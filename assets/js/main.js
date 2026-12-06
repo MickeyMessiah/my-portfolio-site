@@ -1,114 +1,103 @@
 document.addEventListener('DOMContentLoaded', () => {
-    
-    // ==========================================
-    // 1. PANEL SLIDING & NAVIGATION LOGIC
-    // ==========================================
-    const navItems = document.querySelectorAll('.nav-links li');
-    const panels = document.querySelectorAll('.panel');
-    const navTriggers = document.querySelectorAll('.nav-trigger');
-
-    /**
-     * Switch active panel with a sliding transition
-     * @param {string} targetPage - The data-page attribute value
-     */
-    function switchPanel(targetPage) {
-        // Update sidebar active link state
-        navItems.forEach(item => {
-            if (item.getAttribute('data-page') === targetPage) {
-                item.classList.add('active');
-            } else {
-                item.classList.remove('active');
-            }
-        });
-
-        // Switch visible panel with CSS transition
-        panels.forEach(panel => {
-            if (panel.id === targetPage) {
-                panel.classList.add('active');
-            } else {
-                panel.classList.remove('active');
-            }
-        });
-
-        // Scroll back to top of the content area smoothly
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // Sidebar navigation click events
-    navItems.forEach(item => {
-        item.addEventListener('click', () => {
-            const page = item.getAttribute('data-page');
-            switchPanel(page);
-        });
-    });
-
-    // In-content CTA button navigation triggers (e.g., "View Work", "Get in Touch")
-    navTriggers.forEach(btn => {
-        btn.addEventListener('click', () => {
-            const page = btn.getAttribute('data-page');
-            switchPanel(page);
-        });
-    });
 
     // ==========================================
-    // 2. PROJECT CATEGORY FILTERING
+    // 1. MOBILE NAVIGATION TOGGLE
     // ==========================================
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const projectCards = document.querySelectorAll('.project-card');
+    const menuToggle = document.getElementById('menu-toggle');
+    const navMenu = document.getElementById('nav-menu');
 
-    filterButtons.forEach(btn => {
-        btn.addEventListener('click', () => {
-            // Update active filter button
-            filterButtons.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
+    if (menuToggle && navMenu) {
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('open');
+        });
 
-            const filter = btn.getAttribute('data-filter');
-
-            // Show or hide project cards based on category
-            projectCards.forEach(card => {
-                const category = card.getAttribute('data-category');
-
-                if (filter === 'all' || category === filter) {
-                    card.style.display = 'block';
-                    // Trigger reflow for smooth opacity re-entry
-                    setTimeout(() => {
-                        card.style.opacity = '1';
-                        card.style.transform = 'translateY(0)';
-                    }, 50);
-                } else {
-                    card.style.opacity = '0';
-                    card.style.transform = 'translateY(10px)';
-                    setTimeout(() => {
-                        card.style.display = 'none';
-                    }, 300);
-                }
+        // Close menu when clicking a link
+        navMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('open');
             });
         });
-    });
+    }
 
     // ==========================================
-    // 3. CONTACT FORM INTERACTIVITY
+    // 2. SCROLL SLIDE-IN ANIMATION OBSERVER
+    // ==========================================
+    const revealElements = document.querySelectorAll('.reveal');
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.15
+    });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // ==========================================
+    // 3. ANIMATED METRIC BARS & COUNTERS
+    // ==========================================
+    const metricsBox = document.getElementById('metrics-box');
+    let metricsAnimated = false;
+
+    if (metricsBox) {
+        const metricsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !metricsAnimated) {
+                    metricsAnimated = true;
+
+                    // Animate progress bar widths
+                    document.querySelectorAll('.progress-fill').forEach(bar => {
+                        bar.style.width = bar.getAttribute('data-width');
+                    });
+
+                    // Animate number counters from 0% to target%
+                    document.querySelectorAll('.metric-percent').forEach(counter => {
+                        const target = parseInt(counter.getAttribute('data-target'), 10);
+                        let current = 0;
+                        const increment = Math.ceil(target / 40);
+
+                        const timer = setInterval(() => {
+                            current += increment;
+                            if (current >= target) {
+                                counter.textContent = `${target}%`;
+                                clearInterval(timer);
+                            } else {
+                                counter.textContent = `${current}%`;
+                            }
+                        }, 30);
+                    });
+                }
+            });
+        }, { threshold: 0.3 });
+
+        metricsObserver.observe(metricsBox);
+    }
+
+    // ==========================================
+    // 4. CONTACT FORM SUBMISSION
     // ==========================================
     const contactForm = document.getElementById('contact-form');
 
     if (contactForm) {
         contactForm.addEventListener('submit', (e) => {
-            e.preventDefault(); // Prevent full-page refresh
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const btn = contactForm.querySelector('button[type="submit"]');
+            const originalText = btn.textContent;
 
-            const nameInput = document.getElementById('name').value;
-            const submitBtn = contactForm.querySelector('button[type="submit"]');
-
-            // Temporary visual feedback on button
-            const originalText = submitBtn.innerHTML;
-            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
-            submitBtn.disabled = true;
+            btn.textContent = 'Sending...';
+            btn.disabled = true;
 
             setTimeout(() => {
-                alert(`Thank you, ${nameInput}! Your message has been recorded.`);
+                alert(`Thank you, ${name}! Your message has been sent.`);
                 contactForm.reset();
-                submitBtn.innerHTML = originalText;
-                submitBtn.disabled = false;
-            }, 1200);
+                btn.textContent = originalText;
+                btn.disabled = false;
+            }, 1000);
         });
     }
 });
