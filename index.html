@@ -8,7 +8,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -18,10 +18,12 @@
 </head>
 <body>
 
-    <!-- Top Navigation Bar -->
+    <!-- Floating Glass Navigation Dock -->
     <header class="navbar">
-        <div class="container nav-flex">
-            <a href="#home" class="brand-badge">Mikey-kun</a>
+        <div class="container nav-dock">
+            <a href="#home" class="brand-badge">
+                <span class="brand-dot"></span>Mikey-kun
+            </a>
             <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu">
                 <i class="fa-solid fa-bars"></i>
             </button>
@@ -31,144 +33,179 @@
                 <a href="#services">Services & Skills</a>
                 <a href="#portfolio">Portfolio</a>
                 <a href="#testimonials">Achievements</a>
-                <a href="#contact">Contact</a>
+                <a href="#contact" class="nav-cta">Contact</a>
             </nav>
         </div>
     </header>
 
-    <!-- 1. HERO SECTION (Dark Navy + Gold Accent) -->
+    <!-- 1. ASYMMETRIC HERO SECTION (Deep Midnight Blue + Emerald & Crimson Accents) -->
     <section id="home" class="hero-section">
+        <div class="hero-glow-blue"></div>
+        <div class="hero-glow-emerald"></div>
+
         <div class="container hero-grid">
             <div class="hero-text reveal slide-left">
-                <span class="pill-tag">Welcome to my space</span>
-                <h1>Hi, I'm <span class="text-gold">Michael Ikechukwu Anyadoh</span></h1>
+                <div class="pill-tag">
+                    <span class="pulse-crimson"></span> Welcome to my space
+                </div>
+                <h1>Hi, I'm <span class="text-crimson-accent">Michael Ikechukwu Anyadoh</span></h1>
                 <p>Chemical Engineering Student, Graphic Designer, Video Editor, Writer/Publisher & Full-Stack Developer crafting strategic, high-impact digital experiences and technical solutions that stand out with clarity.</p>
-                <a href="#portfolio" class="btn-gold">Explore My Work</a>
+                <div class="hero-actions">
+                    <a href="#portfolio" class="btn-crimson">Explore My Work <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="#about" class="btn-emerald-outline">About Me</a>
+                </div>
             </div>
+
             <div class="hero-visual reveal slide-right">
-                <div class="hero-photo-frame">
-                    <!-- Replace src with your own photo file in assets/Img/Profile pic.webp -->
-                    <img src="assets/Img/Michael Ikechukwu Anyadoh.webp" alt="Michael Ikechukwu Anyadoh">
+                <div class="hero-frame-wrapper">
+                    <div class="frame-backdrop-emerald"></div>
+                    <div class="hero-photo-frame">
+                        <img src="assets/Img/Michael Ikechukwu Anyadoh.webp" alt="Michael Ikechukwu Anyadoh">
+                    </div>
                 </div>
             </div>
         </div>
-    </section>
 
-    <!-- 2. AFFILIATIONS / LOGOS STRIP -->
-    <section class="logos-strip">
-        <div class="container logos-flex reveal slide-up">
-            <div class="logo-circle"><i class="fa-solid fa-flask"></i><span>ChemEng</span></div>
-            <div class="logo-circle"><i class="fa-solid fa-code"></i><span>Full-Stack</span></div>
-            <div class="logo-circle"><i class="fa-solid fa-graduation-cap"></i><span>MIVA Open University</span></div>
-            <div class="logo-circle"><i class="fa-solid fa-laptop-code"></i><span>Web Dev</span></div>
+        <!-- Integrated Discipline Matrix Bar -->
+        <div class="container">
+            <div class="discipline-bar reveal slide-up">
+                <div class="discipline-item"><i class="fa-solid fa-flask"></i><span>ChemEng</span></div>
+                <div class="discipline-item"><i class="fa-solid fa-code"></i><span>Full-Stack</span></div>
+                <div class="discipline-item"><i class="fa-solid fa-graduation-cap"></i><span>MIVA Open University</span></div>
+                <div class="discipline-item"><i class="fa-solid fa-laptop-code"></i><span>Web Dev</span></div>
+            </div>
         </div>
     </section>
 
-    <!-- 3. ABOUT ME SECTION (Light Top + Dark Navy Lower Block) -->
-    <section id="about" class="about-wrapper">
-        <div class="about-top">
-            <div class="container text-center reveal slide-up">
+    <!-- 2. ABOUT ME DOSSIER SECTION (Deep Blue Canvas + Deep Emerald Feature Card) -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="section-header-left reveal slide-up">
                 <span class="section-label">About Me</span>
             </div>
-        </div>
 
-        <div class="about-dark">
-            <div class="container about-grid">
+            <div class="about-dossier-card">
                 <div class="about-image reveal slide-left">
-                    <!-- Replace src with your portrait photo -->
-                    <img src="assets/Img/Michael Portrait.webp" alt="Michael Portrait">
+                    <div class="portrait-frame">
+                        <img src="assets/Img/Michael Portrait.webp" alt="Michael Portrait">
+                    </div>
                 </div>
                 <div class="about-content reveal slide-right">
-                    <h2>Bridging <span class="text-gold">engineering precision, modern web architecture,</span> and creative problem-solving.</h2>
+                    <div class="accent-bar-crimson"></div>
+                    <h2>Bridging <span class="text-emerald-bright">engineering precision, modern web architecture,</span> and creative problem-solving.</h2>
                     <p>I am a Chemical Engineering Diploma graduate and Cybersecurity enthusiast passionate about tech and digital multidisciplines including software engineering, responsive web applications, and algorithmic problem solving. I combine analytical expertise with clean design to build digital solutions that deliver measurable value.</p>
-                    <a href="#contact" class="btn-gold">View More</a>
+                    <a href="#contact" class="btn-crimson">View More</a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 4. SERVICES & CORE COMPETENCIES (Light Gray Section with Slide-In Cards) -->
+    <!-- 3. SERVICES & CORE COMPETENCIES (Architectural Bento Grid) -->
     <section id="services" class="services-section">
-        <div class="container text-center">
-            <span class="section-label reveal slide-up">Services & Expertise</span>
-            <h2 class="section-heading reveal slide-up">Dive into Technical/Digital skills designed to <span class="text-gold-dark">position your brand for excellence.</span></h2>
+        <div class="container">
+            <div class="section-header-split reveal slide-up">
+                <div>
+                    <span class="section-label">Services & Expertise</span>
+                    <h2 class="section-heading">Dive into Technical/Digital skills designed to <span class="text-crimson-accent">position your brand for excellence.</span></h2>
+                </div>
+                <a href="#contact" class="btn-emerald-solid">Contact Me</a>
+            </div>
 
-            <div class="cards-grid">
+            <div class="bento-grid">
                 <div class="service-card reveal slide-up">
-                    <div class="icon-circle"><i class="fa-solid fa-code"></i></div>
+                    <div class="card-top-row">
+                        <div class="icon-badge"><i class="fa-solid fa-code"></i></div>
+                        <span class="card-index">01</span>
+                    </div>
                     <h3>Web Development</h3>
                     <p>Fast, modern, and user-focused websites built with clean HTML5, CSS3, and interactive JavaScript to help brands stand out.</p>
                 </div>
 
                 <div class="service-card reveal slide-up">
-                    <div class="icon-circle"><i class="fa-brands fa-python"></i></div>
+                    <div class="card-top-row">
+                        <div class="icon-badge"><i class="fa-brands fa-python"></i></div>
+                        <span class="card-index">02</span>
+                    </div>
                     <h3>Python & Backend Systems</h3>
                     <p>Scalable backend logic, Flask web applications, and data-driven tools built for reliability and real-world performance.</p>
                 </div>
 
                 <div class="service-card reveal slide-up">
-                    <div class="icon-circle"><i class="fa-solid fa-pen-nib"></i></div>
+                    <div class="card-top-row">
+                        <div class="icon-badge"><i class="fa-solid fa-pen-nib"></i></div>
+                        <span class="card-index">03</span>
+                    </div>
                     <h3>Technical & Copywriting</h3>
                     <p>Clear, structured documentation, research reports, and compelling digital copy that communicates value with precision.</p>
                 </div>
 
                 <div class="service-card reveal slide-up">
-                    <div class="icon-circle"><i class="fa-solid fa-flask-vial"></i></div>
+                    <div class="card-top-row">
+                        <div class="icon-badge"><i class="fa-solid fa-flask-vial"></i></div>
+                        <span class="card-index">04</span>
+                    </div>
                     <h3>Process & Engineering Analysis</h3>
                     <p>Applying chemical engineering fundamentals, thermodynamic modeling, and analytical problem-solving to complex challenges.</p>
                 </div>
 
                 <div class="service-card reveal slide-up">
-                    <div class="icon-circle"><i class="fa-solid fa-file-lines"></i></div>
+                    <div class="card-top-row">
+                        <div class="icon-badge"><i class="fa-solid fa-file-lines"></i></div>
+                        <span class="card-index">05</span>
+                    </div>
                     <h3>CV & Academic Structuring</h3>
                     <p>Transforming academic and technical experience into clear, compelling portfolios and resumes that earn opportunities.</p>
                 </div>
 
                 <div class="service-card reveal slide-up">
-                    <div class="icon-circle"><i class="fa-solid fa-chalkboard-user"></i></div>
+                    <div class="card-top-row">
+                        <div class="icon-badge"><i class="fa-solid fa-chalkboard-user"></i></div>
+                        <span class="card-index">06</span>
+                    </div>
                     <h3>Peer Mentorship</h3>
                     <p>Guiding fellow students in web development fundamentals, Git workflows, and structured academic project delivery.</p>
                 </div>
             </div>
-
-            <div class="mt-3 reveal slide-up">
-                <a href="#contact" class="btn-gold">Contact Me</a>
-            </div>
         </div>
     </section>
 
-    <!-- 5. PORTFOLIO SECTION (Dark Navy with Gold-Framed Project Cards) -->
+    <!-- 4. PORTFOLIO SECTION (Alternating Editorial Showcase Rows) -->
     <section id="portfolio" class="portfolio-section">
-        <div class="container text-center">
-            <span class="section-label reveal slide-up">Portfolio</span>
-            <h2 class="section-heading text-white reveal slide-up">Showcasing impactful projects that blend <span class="text-gold">creativity, strategy, and results</span></h2>
+        <div class="container">
+            <div class="section-header-center reveal slide-up">
+                <span class="section-label">Portfolio</span>
+                <h2 class="section-heading">Showcasing impactful projects that blend <span class="text-emerald-bright">creativity, strategy, and results</span></h2>
+            </div>
 
-            <div class="portfolio-grid">
-                <div class="project-box reveal slide-left">
-                    <div class="project-thumb">
+            <div class="showcase-stack">
+                <div class="showcase-row reveal slide-left">
+                    <div class="showcase-thumb">
                         <img src="assets/Img/ & Academic Portfolio.jpg" alt="Personal & Academic Portfolio">
                     </div>
-                    <div class="project-info">
+                    <div class="showcase-info">
+                        <span class="project-tag">01 / Web Architecture</span>
                         <h3>Personal & Academic Portfolio</h3>
                         <p>Built a responsive, animated portfolio website using HTML5, CSS3, and JavaScript deployed continuously via GitHub and Vercel.</p>
                     </div>
                 </div>
 
-                <div class="project-box reveal slide-right">
-                    <div class="project-thumb">
+                <div class="showcase-row showcase-reverse reveal slide-right">
+                    <div class="showcase-thumb">
                         <img src="assets/Img/Flask Web Application.webp" alt="Flask Web Application">
                     </div>
-                    <div class="project-info">
+                    <div class="showcase-info">
+                        <span class="project-tag">02 / Backend Engineering</span>
                         <h3>Flask Backend Web Application</h3>
                         <p>Developed a server-rendered Python Flask platform featuring dynamic routing, form validation, and clean UI components.</p>
                     </div>
                 </div>
 
-                <div class="project-box reveal slide-left">
-                    <div class="project-thumb">
+                <div class="showcase-row reveal slide-left">
+                    <div class="showcase-thumb">
                         <img src="assets/Img/Engineering Simulation.jpg" alt="Engineering Simulation">
                     </div>
-                    <div class="project-info">
+                    <div class="showcase-info">
+                        <span class="project-tag">03 / Chemical Engineering CLI</span>
                         <h3>Chemical Engineering Calculation Suite</h3>
                         <p>Engineered a Python CLI toolkit for automating mass balance, fluid flow, and thermodynamic property calculations.</p>
                     </div>
@@ -177,80 +214,94 @@
         </div>
     </section>
 
-    <!-- 6. ACHIEVEMENTS / ENDORSEMENTS & ANIMATED METRIC BARS -->
+    <!-- 5. ACHIEVEMENTS / ENDORSEMENTS & TELEMETRY METRICS -->
     <section id="testimonials" class="testimonials-section">
-        <div class="container text-center">
-            <span class="section-label reveal slide-up">Achievements & Recognition</span>
-            <h2 class="section-heading reveal slide-up">Milestones & What Peers <span class="text-gold-dark">Say About My Work</span></h2>
-
-            <div class="cards-grid">
-                <div class="service-card reveal slide-up">
-                    <div class="stars">★★★★★</div>
-                    <h3>Academic Excellence</h3>
-                    <p>"Consistent academic dedication in Chemical Engineering coursework combined with practical software engineering execution."</p>
-                    <h4>B.Eng. Chemical Engineering</h4>
-                    <span class="role-sub">Ahmadu Bello University, Zaria</span>
-                </div>
-
-                <div class="service-card reveal slide-up">
-                    <div class="stars">★★★★★</div>
-                    <h3>Full-Stack Development</h3>
-                    <p>"Delivered clean, mobile-responsive web interfaces with structured version control and seamless cloud deployment."</p>
-                    <h4>Web & Software Projects</h4>
-                    <span class="role-sub">HTML5 • CSS3 • JavaScript • Python</span>
-                </div>
-
-                <div class="service-card reveal slide-up">
-                    <div class="stars">★★★★★</div>
-                    <h3>Technical Leadership</h3>
-                    <p>"Actively collaborates with student peers on technical documentation, coding workflows, and engineering problem-solving."</p>
-                    <h4>Student Developer Community</h4>
-                    <span class="role-sub">Team Lead & Contributor</span>
-                </div>
+        <div class="container">
+            <div class="section-header-center reveal slide-up">
+                <span class="section-label">Achievements & Recognition</span>
+                <h2 class="section-heading">Milestones & What Peers <span class="text-crimson-accent">Say About My Work</span></h2>
             </div>
 
-            <!-- Warm Gold Animated Metric Box -->
-            <div class="metrics-box reveal slide-up" id="metrics-box">
-                <div class="metric-row">
-                    <div class="metric-header">
-                        <span>Project Dedication</span>
-                        <span class="metric-percent" data-target="95">0%</span>
+            <div class="achievements-layout">
+                <div class="endorsements-column">
+                    <div class="endorsement-card reveal slide-left">
+                        <div class="stars">★★★★★</div>
+                        <h3>Academic Excellence</h3>
+                        <p>"Consistent academic dedication in Chemical Engineering coursework combined with practical software engineering execution."</p>
+                        <div class="endorsement-meta">
+                            <h4>B.Eng. Chemical Engineering</h4>
+                            <span class="role-sub">Ahmadu Bello University, Zaria</span>
+                        </div>
                     </div>
-                    <div class="progress-track"><div class="progress-fill" data-width="95%"></div></div>
+
+                    <div class="endorsement-card reveal slide-left">
+                        <div class="stars">★★★★★</div>
+                        <h3>Full-Stack Development</h3>
+                        <p>"Delivered clean, mobile-responsive web interfaces with structured version control and seamless cloud deployment."</p>
+                        <div class="endorsement-meta">
+                            <h4>Web & Software Projects</h4>
+                            <span class="role-sub">HTML5 • CSS3 • JavaScript • Python</span>
+                        </div>
+                    </div>
+
+                    <div class="endorsement-card reveal slide-left">
+                        <div class="stars">★★★★★</div>
+                        <h3>Technical Leadership</h3>
+                        <p>"Actively collaborates with student peers on technical documentation, coding workflows, and engineering problem-solving."</p>
+                        <div class="endorsement-meta">
+                            <h4>Student Developer Community</h4>
+                            <span class="role-sub">Team Lead & Contributor</span>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="metric-row">
-                    <div class="metric-header">
-                        <span>Problem Solving</span>
-                        <span class="metric-percent" data-target="92">0%</span>
-                    </div>
-                    <div class="progress-track"><div class="progress-fill" data-width="92%"></div></div>
-                </div>
+                <!-- Deep Emerald & Crimson Telemetry Metric Box -->
+                <div class="metrics-box reveal slide-right" id="metrics-box">
+                    <span class="metrics-badge">Core Performance Metrics</span>
+                    <h3>Execution & Technical Benchmarks</h3>
+                    <p class="metrics-sub">Measured across academic coursework, backend builds, and front-end engineering deliverables.</p>
 
-                <div class="metric-row">
-                    <div class="metric-header">
-                        <span>Code Efficiency</span>
-                        <span class="metric-percent" data-target="90">0%</span>
+                    <div class="metric-row">
+                        <div class="metric-header">
+                            <span>Project Dedication</span>
+                            <span class="metric-percent" data-target="95">0%</span>
+                        </div>
+                        <div class="progress-track"><div class="progress-fill" data-width="95%"></div></div>
                     </div>
-                    <div class="progress-track"><div class="progress-fill" data-width="90%"></div></div>
-                </div>
 
-                <div class="metric-row">
-                    <div class="metric-header">
-                        <span>Technical Accuracy</span>
-                        <span class="metric-percent" data-target="94">0%</span>
+                    <div class="metric-row">
+                        <div class="metric-header">
+                            <span>Problem Solving</span>
+                            <span class="metric-percent" data-target="92">0%</span>
+                        </div>
+                        <div class="progress-track"><div class="progress-fill" data-width="92%"></div></div>
                     </div>
-                    <div class="progress-track"><div class="progress-fill" data-width="94%"></div></div>
+
+                    <div class="metric-row">
+                        <div class="metric-header">
+                            <span>Code Efficiency</span>
+                            <span class="metric-percent" data-target="90">0%</span>
+                        </div>
+                        <div class="progress-track"><div class="progress-fill" data-width="90%"></div></div>
+                    </div>
+
+                    <div class="metric-row">
+                        <div class="metric-header">
+                            <span>Technical Accuracy</span>
+                            <span class="metric-percent" data-target="94">0%</span>
+                        </div>
+                        <div class="progress-track"><div class="progress-fill" data-width="94%"></div></div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 7. FOOTER & CONTACT SECTION (Dark Navy + Contact Form + Google Map) -->
+    <!-- 6. FOOTER & CONTACT SECTION -->
     <footer id="contact" class="footer-section">
         <div class="container footer-grid">
             <div class="footer-col reveal slide-left">
-                <span class="brand-badge">Michael</span>
+                <span class="brand-badge"><span class="brand-dot"></span>Michael</span>
                 <p class="footer-tagline">Elevating ideas with engineering precision and purposeful creativity.</p>
                 <div class="social-circles">
                     <a href="https://github.com/MickeyMessiah" target="_blank" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
@@ -274,7 +325,7 @@
                     <input type="text" id="name" placeholder="Your Full Name" required>
                     <input type="email" id="email" placeholder="Your Email Address" required>
                     <textarea id="message" rows="3" placeholder="Write your message..." required></textarea>
-                    <button type="submit" class="btn-gold">Send Message</button>
+                    <button type="submit" class="btn-crimson">Send Message</button>
                 </form>
             </div>
 
