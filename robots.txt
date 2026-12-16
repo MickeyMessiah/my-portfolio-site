@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mikey-kun-portfolio-site-pied-eta.space/sitemap.xml
